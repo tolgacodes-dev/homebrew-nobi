@@ -4,8 +4,13 @@ A Homebrew tap for [Nobi](https://github.com/tahap0l/nobi), the island that show
 sessions and their permission requests.
 
 ```sh
-brew install --cask tolgacodes-dev/nobi/nobi
+brew tap tolgacodes-dev/nobi
+brew trust --cask tolgacodes-dev/nobi/nobi
+brew install --cask nobi
 ```
+
+Homebrew refuses to load a cask from a tap you haven't trusted; the second line is where you say
+you trust this one. Read `Casks/nobi.rb` first: it is short.
 
 The cask downloads the macOS disk image from Nobi's own releases page and checks it against the
 SHA-256 published there. Nobi is not notarized by Apple yet: the first time, open it through
